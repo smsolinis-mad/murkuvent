@@ -1032,7 +1032,7 @@ function renderEspacio(){
   if(!S.user){
     var h='<p class="eyebrow">Mi espacio</p><h2>¿Quién eres?</h2><p class="lead">Elige tu foto y escribe la clave de 4 dígitos que te hemos dado para entrar a tu espacio.</p><ul class="roster">';
     var open=abiertas();
-    PEOPLE.forEach(function(p){
+    PEOPLE.slice().sort(function(a,b){return a.name.localeCompare(b.name,'es');}).forEach(function(p){
       if(p.decoy){
         var dia=diaInvitado(p.id);
         if(dia>24)return;
